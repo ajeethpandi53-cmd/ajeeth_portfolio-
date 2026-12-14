@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajeeth | Quality Analyst (Fresher) – Manual Testing</title>
+<meta name="description" content="Ajeeth is an entry-level Quality Analyst skilled in manual testing, test case writing and defect reporting. Based in Coimbatore, India.">
+<meta property="og:title" content="Ajeeth | Quality Analyst (Fresher)">
+<meta property="og:description" content="I find the bug before your users do.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐞</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d14;--bg2:#10141f;--card:#121827;--ink:#eef1f8;--mut:#98a2b8;--line:#232b3f;--acc:#ffb84d;--acc2:#8aa2ff;--on:#1a1203;--pass:#3ddc97;--fail:#ff6b6b;--f:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--m:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme=light]{--bg:#f5f6fa;--bg2:#eceef5;--card:#fff;--ink:#0d1220;--mut:#586178;--line:#d8dce8;--acc:#c46a00;--acc2:#3e5bd8;--on:#fff;--pass:#0f7d55;--fail:#c53030}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);line-height:1.65;font-size:clamp(1rem,.95rem + .25vw,1.12rem);overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.w{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(4.5rem,10vw,8rem) 0;position:relative}
+h2{font-size:clamp(2.2rem,1.2rem + 5vw,4.8rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:clamp(2rem,5vw,3.5rem);max-width:16ch}
+h3{letter-spacing:-.02em;line-height:1.2}
+p{max-width:62ch}.mut{color:var(--mut)}
+.lbl{font:500 .85rem var(--m);color:var(--acc);margin-bottom:1rem;display:block}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:100}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.75rem 1.6rem;border-radius:999px;font:600 1rem var(--f);text-decoration:none;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px);border-color:var(--acc)}
+.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pri:hover{box-shadow:0 10px 30px -8px var(--acc)}
+/* nav */
+header{position:fixed;top:.75rem;left:0;right:0;z-index:60}
+nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .6rem .5rem 1.3rem;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(16px)}
+.logo{font-weight:800;text-decoration:none;font-size:1.2rem}.logo b{color:var(--acc)}
+.lk{display:flex;list-style:none;gap:.1rem}
+.lk a{display:block;padding:.5rem .85rem;border-radius:999px;text-decoration:none;font-size:.93rem;color:var(--mut);transition:.2s}
+.lk a:hover,.lk a.on{color:var(--ink);background:var(--bg2)}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font-size:1.05rem;display:grid;place-items:center}
+.bg{display:none}
+@media(max-width:900px){.bg{display:grid}.lk{position:fixed;inset:5rem 1.25rem auto;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:.75rem;opacity:0;pointer-events:none;transform:translateY(-12px);transition:.3s}.lk.open{opacity:1;pointer-events:auto;transform:none}.lk a{padding:.9rem 1rem;font-size:1.05rem}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;overflow:hidden;--mx:70%;--my:40%}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 15% 20%,color-mix(in srgb,var(--acc2) 22%,transparent),transparent),radial-gradient(500px 400px at 85% 80%,color-mix(in srgb,var(--acc) 16%,transparent),transparent);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-3%,3%) scale(1.08)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 75%)}
+.bugs{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,transparent 100%);mask-image:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,transparent 100%);pointer-events:none}
+.bugs span{position:absolute;border:2px dashed var(--fail);border-radius:6px;background:color-mix(in srgb,var(--fail) 8%,transparent)}
+.bugs span::after{content:attr(data-t);position:absolute;left:-2px;top:-1.7rem;font:600 .72rem var(--m);color:#fff;background:var(--fail);padding:.15rem .5rem;border-radius:4px;white-space:nowrap}
+.lens{position:absolute;left:var(--mx);top:var(--my);width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 40px -6px var(--acc);pointer-events:none}
+.lens::after{content:"";position:absolute;right:-22px;bottom:-22px;width:30px;height:5px;background:var(--acc);border-radius:4px;transform:rotate(45deg);transform-origin:left}
+.hin{position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;font:500 .85rem var(--m);background:var(--bg2);margin-bottom:1.5rem}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 0 var(--pass);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(3.2rem,1rem + 10.5vw,9.5rem);font-weight:800;line-height:.92;letter-spacing:-.05em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .ln:nth-child(2)>span{animation-delay:.15s;color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .ln:nth-child(3)>span{animation-delay:.3s;color:var(--acc)}
+@keyframes up{to{transform:none}}
+.role{font:500 clamp(1rem,.9rem + 1vw,1.5rem) var(--m);margin:1.75rem 0 .75rem;min-height:1.6em}
+.cur{display:inline-block;width:.6ch;height:1.1em;background:var(--acc);vertical-align:-.15em;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.stats{display:flex;flex-wrap:wrap;gap:2rem 3rem;margin-top:3.5rem}
+.stats b{display:block;font-size:clamp(1.8rem,1.2rem + 2vw,2.8rem);letter-spacing:-.03em}
+.hint{position:absolute;bottom:1.25rem;right:1.25rem;font:.78rem var(--m);color:var(--mut);z-index:2}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:1.1rem 0;background:var(--bg2)}
+.mq div{display:flex;gap:3rem;width:max-content;animation:mq 30s linear infinite;font-weight:600;font-size:1.3rem;white-space:nowrap}
+.mq span::after{content:"✦";color:var(--acc);margin-left:3rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(1.25rem,3vw,2rem);transition:border-color .3s,transform .2s;transform-style:preserve-3d;will-change:transform}
+.cell:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}
+.cell h3{font-size:1.2rem;margin-bottom:.5rem}
+.big{font-size:clamp(3rem,2rem + 4vw,5.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--acc)}
+@media(max-width:900px){.c8,.c4,.c6{grid-column:span 12}}
+@media(min-width:560px) and (max-width:900px){.c4{grid-column:span 6}}
+/* skills */
+.sk{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.t{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--bg2);transition:.2s}
+.t:hover{border-color:var(--acc);transform:translateY(-2px)}
+.t u{display:inline-flex;gap:3px;text-decoration:none}
+.t u i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.t u i.f{background:var(--acc)}
+/* lab */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{min-height:44px;padding:.5rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 .95rem var(--f);cursor:pointer;transition:.2s}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:none}.panel.on{display:block;animation:fi .5s}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.badge{font:.8rem var(--m);color:var(--mut);margin-bottom:.75rem;display:block}
+.sc{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.95rem}
+th,td{padding:.9rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .8rem var(--m);color:var(--mut)}tr:last-child td{border:0}
+.s{font:700 .85rem var(--m);padding:.25rem .7rem;border-radius:999px;display:inline-block;background:var(--bg2);color:var(--mut)}
+.s.p{color:var(--pass);background:color-mix(in srgb,var(--pass) 14%,transparent)}
+.s.f{color:var(--fail);background:color-mix(in srgb,var(--fail) 14%,transparent)}
+.bug{border-left:5px solid var(--fail)}
+.bug dl{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.5rem;margin-top:1rem}
+.bug dt{font-weight:600}.bug ol{margin-left:1.2rem}
+@media(max-width:560px){.bug dl{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;counter-reset:s}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem;counter-increment:s}
+.flow div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--on);font-weight:800;margin-bottom:.8rem}
+.flow b{display:block}
+/* project */
+.proj{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.art{aspect-ratio:4/3;border-radius:20px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+@media(max-width:800px){.proj{grid-template-columns:1fr}}
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:2rem;width:min(580px,92vw);margin:auto}
+dialog::backdrop{background:rgba(3,6,15,.7);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+dialog ul{margin:1rem 0 1.5rem 1.2rem}
+/* timeline */
+.tl{position:relative;padding-left:2rem;border-left:2px solid var(--line)}
+.tl::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--h,0%);background:var(--acc);transition:height 1.6s ease}
+.tl>div::before{content:"";position:absolute;left:-2.6rem;top:.4rem;width:1rem;height:1rem;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.tl>div{position:relative}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem}
+.info{display:grid;gap:1rem;align-content:start}.info a{text-decoration:none}
+form{display:grid;gap:1rem}
+label{font-weight:600;font-size:.95rem}
+input,textarea{width:100%;min-height:48px;margin-top:.35rem;padding:.8rem 1.1rem;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+textarea{min-height:150px;resize:vertical}
+.er{display:block;color:var(--fail);font-size:.85rem;min-height:1.2em}
+.bad{border-color:var(--fail)!important}
+.ok{display:none;padding:1rem;border:1px solid var(--pass);color:var(--pass);border-radius:14px;font-weight:600}.ok.show{display:block;animation:pop .4s}
+@media(max-width:800px){.ct{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--mut)}
+#up{position:fixed;right:1.25rem;bottom:1.25rem;z-index:50;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}#up.s{opacity:1;pointer-events:auto;transform:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}h1 .ln>span{transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="w"><nav aria-label="Main">
+  <a class="logo" href="#home">Ajeeth<b>.</b></a>
+  <ul class="lk" id="lk">
+    <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#lab">Testing Samples</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:.4rem"><button class="ib" id="th" aria-label="Toggle theme">🌓</button><button class="ib bg" id="bg" aria-label="Open menu" aria-expanded="false" aria-controls="lk">☰</button></div>
+</nav></div></header>
+
+<main>
+<section class="hero" id="home">
+  <div class="grid"></div>
+  <div class="bugs" aria-hidden="true">
+    <span data-t="BUG-101 · button misaligned" style="left:58%;top:22%;width:180px;height:54px"></span>
+    <span data-t="BUG-102 · typo in label" style="left:72%;top:44%;width:150px;height:36px"></span>
+    <span data-t="BUG-103 · no error message" style="left:50%;top:62%;width:220px;height:60px"></span>
+    <span data-t="BUG-104 · broken link" style="left:80%;top:72%;width:130px;height:40px"></span>
+    <span data-t="BUG-105 · low contrast" style="left:62%;top:84%;width:170px;height:34px"></span>
+  </div>
+  <div class="lens" aria-hidden="true"></div>
+  <div class="w hin">
+    <span class="pill"><i></i>Open to QA roles · Coimbatore, India</span>
+    <h1 aria-label="Ajeeth. I find the bug.">
+      <span class="ln"><span>Ajeeth.</span></span>
+      <span class="ln"><span>I find the bug</span></span>
+      <span class="ln"><span>first.</span></span>
+    </h1>
+    <p class="role"><span id="ty"></span><span class="cur" aria-hidden="true"></span></p>
+    <p class="mut">Entry-level Quality Analyst who writes clear test cases and bug reports that developers can act on right away.</p>
+    <div class="cta">
+      <a class="btn pri" href="Ajeeth_Resume.pdf" download>Download resume</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+    <div class="stats">
+      <div><b data-n="7.5" data-d="1">0</b><span class="mut">CGPA out of 10</span></div>
+      <div><b data-n="2026" data-d="0">0</b><span class="mut">B.E. graduate</span></div>
+      <div><b data-n="6" data-d="0">0</b><span class="mut">testing skills</span></div>
+    </div>
+  </div>
+  <span class="hint">move your cursor to inspect</span>
+</section>
+
+<div class="mq" aria-hidden="true"><div>
+  <span>Manual Testing</span><span>Test Case Writing</span><span>Defect Reporting</span><span>Functional Testing</span><span>SDLC and STLC</span><span>SQL</span><span>Python</span>
+  <span>Manual Testing</span><span>Test Case Writing</span><span>Defect Reporting</span><span>Functional Testing</span><span>SDLC and STLC</span><span>SQL</span><span>Python</span>
+</div></div>
+
+<section id="about"><div class="w">
+  <span class="lbl rv">About</span>
+  <h2 class="rv">Detail-oriented by habit.</h2>
+  <div class="bento">
+    <div class="cell c8 rv tilt"><h3>Who I am</h3><p class="mut">Electronics and Communication Engineering graduate looking for an entry-level Quality Analyst role. I know software testing fundamentals, SDLC and STLC, test case writing and defect reporting, backed by working knowledge of SQL, Python and Microsoft Excel. I'm analytical and keen to help deliver defect-free software.</p></div>
+    <div class="cell c4 rv tilt"><div class="big">7.5</div><p class="mut">CGPA out of 10, B.E. ECE at NIET Coimbatore</p></div>
+    <div class="cell c4 rv tilt"><h3>Analytical thinking</h3><p class="mut">I split a feature into inputs, rules and edge cases, then check each one.</p></div>
+    <div class="cell c4 rv tilt"><h3>Clear written communication</h3><p class="mut">Test cases and bug reports anyone on the team can follow and reproduce.</p></div>
+    <div class="cell c4 rv tilt"><h3>Quick, systematic learner</h3><p class="mut">I pick up new tools step by step. Right now: Python Full Stack Development.</p></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="w">
+  <span class="lbl rv">Skills</span>
+  <h2 class="rv">Honest levels, no inflated bars.</h2>
+  <p class="mut rv" style="margin-bottom:1.5rem">Dots show my level: one is basic, two is working knowledge.</p>
+  <div class="bento" id="sg"></div>
+</div></section>
+
+<section id="projects"><div class="w">
+  <span class="lbl rv">Project</span>
+  <h2 class="rv">Built it, then tested it.</h2>
+  <div class="cell proj rv">
+    <div>
+      <h3 style="font-size:1.7rem">Automated Floor Cleaning and Vacuum Robot</h3>
+      <p class="mut" style="margin-top:.75rem">Academic project automating floor-cleaning and vacuum functions for domestic use, with a Raspberry Pi 4B+ as the controller.</p>
+      <div class="sk"><span class="t">Raspberry Pi 4B+</span><span class="t">Hardware and software integration</span><span class="t">Debugging</span></div>
+      <div class="cta"><button class="btn pri" id="op">View details</button><a class="btn" href="[GITHUB-PROJECT-URL]" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 240 160" width="82%">
+        <rect x="10" y="138" width="220" height="2" fill="var(--line)"/>
+        <g opacity=".6" stroke="var(--acc2)" stroke-width="2" stroke-linecap="round"><path d="M20 120h200" stroke-dasharray="2 10"><animate attributeName="stroke-dashoffset" values="0;-24" dur="1s" repeatCount="indefinite"/></path></g>
+        <g><animateTransform attributeName="transform" type="translate" values="-45 0;45 0;-45 0" dur="7s" repeatCount="indefinite"/>
+          <circle cx="120" cy="96" r="34" fill="var(--acc)"/><circle cx="120" cy="96" r="22" fill="var(--card)"/>
+          <circle cx="120" cy="96" r="6" fill="var(--acc)"><animate attributeName="opacity" values="1;.2;1" dur="1.5s" repeatCount="indefinite"/></circle>
+          <g transform="translate(120 96)"><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="3s" repeatCount="indefinite"/><rect x="-44" y="-2" width="14" height="4" rx="2" fill="var(--ink)"/><rect x="30" y="-2" width="14" height="4" rx="2" fill="var(--ink)"/></g></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div></section>
+<dialog id="dg" aria-labelledby="dt">
+  <h3 id="dt" style="font-size:1.5rem">Automated Floor Cleaning and Vacuum Robot</h3>
+  <p class="mut">Platform: Raspberry Pi 4B+</p>
+  <ul><li>Worked on automating floor-cleaning and vacuum functions for domestic use.</li><li>Used a Raspberry Pi as the controller to integrate hardware and software components.</li><li>Checked that each component worked as intended and corrected issues found during development.</li></ul>
+  <button class="btn pri" id="cl">Close</button>
+</dialog>
+
+<section id="lab"><div class="w">
+  <span class="lbl rv">Testing samples</span>
+  <h2 class="rv">How I test, shown not told.</h2>
+  <div class="tabs" role="tablist" aria-label="Testing samples">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Test cases</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Bug report</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">STLC flow</button>
+  </div>
+  <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
+    <span class="badge">Sample for demonstration · generic login page</span>
+    <div class="sc" tabindex="0" aria-label="Sample test case table">
+      <table><thead><tr><th>ID</th><th>Scenario</th><th>Steps</th><th>Expected result</th><th>Status</th></tr></thead>
+      <tbody id="tb">
+        <tr><td>TC-01</td><td>Valid login</td><td>Enter valid email and password, click Login</td><td>User lands on dashboard</td><td><span class="s p" data-r="Pass">Pass</span></td></tr>
+        <tr><td>TC-02</td><td>Empty password</td><td>Enter email only, click Login</td><td>"Password is required" message shows</td><td><span class="s p" data-r="Pass">Pass</span></td></tr>
+        <tr><td>TC-03</td><td>Invalid email format</td><td>Enter "user@", any password, click Login</td><td>"Enter a valid email" message shows</td><td><span class="s p" data-r="Pass">Pass</span></td></tr>
+        <tr><td>TC-04</td><td>Account lock</td><td>Enter wrong password 5 times</td><td>Account locks and a message explains how to unlock</td><td><span class="s f" data-r="Fail">Fail</span></td></tr>
+      </tbody></table>
+    </div>
+    <button class="btn pri" id="run" style="margin-top:1.25rem">Run the suite</button>
+  </div>
+  <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+    <span class="badge">Sample for demonstration</span>
+    <article class="cell bug"><h3 style="font-size:1.3rem">BUG-004 · Account does not lock after 5 failed attempts</h3>
+      <dl><dt>Severity</dt><dd><b style="color:var(--fail)">High</b></dd>
+      <dt>Steps to reproduce</dt><dd><ol><li>Open the login page.</li><li>Enter a valid email with a wrong password.</li><li>Repeat 5 times.</li></ol></dd>
+      <dt>Expected</dt><dd>Account locks after the 5th failed attempt.</dd>
+      <dt>Actual</dt><dd>The form keeps accepting attempts with no limit.</dd></dl></article>
+  </div>
+  <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+    <div class="flow">
+      <div><b>Requirement analysis</b><span class="mut">Understand what should happen.</span></div>
+      <div><b>Test planning</b><span class="mut">Scope, effort and schedule.</span></div>
+      <div><b>Test case design</b><span class="mut">Write steps and expected results.</span></div>
+      <div><b>Test execution</b><span class="mut">Run cases, record outcomes.</span></div>
+      <div><b>Defect reporting</b><span class="mut">Log clear, reproducible bugs.</span></div>
+      <div><b>Test closure</b><span class="mut">Summarise results and lessons.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="education"><div class="w">
+  <span class="lbl rv">Education</span>
+  <h2 class="rv">Where I studied.</h2>
+  <div class="tl rv" id="tl"><div>
+    <h3 style="font-size:1.4rem">Bachelor of Engineering, Electronics and Communication Engineering</h3>
+    <p class="mut">Nehru Institute of Engineering and Technology (NIET), Coimbatore</p>
+    <p>2022 – 2026 · CGPA 7.5 / 10</p>
+  </div></div>
+</div></section>
+
+<section id="contact"><div class="w">
+  <span class="lbl rv">Contact</span>
+  <h2 class="rv">Let's find the bug before your users do.</h2>
+  <div class="ct">
+    <div class="info rv">
+      <div class="cell"><b>Email</b><br><a href="mailto:[YOUR-EMAIL]">[YOUR-EMAIL]</a></div>
+      <div class="cell"><b>Phone</b><br><a href="tel:[YOUR-PHONE]">[YOUR-PHONE]</a></div>
+      <div class="cell"><b>Elsewhere</b><br><a href="[YOUR-LINKEDIN-URL]" target="_blank" rel="noopener">LinkedIn</a> · <a href="[YOUR-GITHUB-URL]" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <form id="fm" novalidate class="rv">
+      <div><label for="n">Name</label><input id="n" autocomplete="name"><span class="er" id="en"></span></div>
+      <div><label for="e">Email</label><input id="e" type="email" autocomplete="email"><span class="er" id="ee"></span></div>
+      <div><label for="m">Message</label><textarea id="m"></textarea><span class="er" id="em"></span></div>
+      <button class="btn pri" type="submit" style="justify-self:start">Send message</button>
+      <p class="ok" id="ok" role="status">Thanks! Your email app is opening with your message ready to send.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer><div class="w">© <span id="yr"></span> Ajeeth · Built with HTML, CSS and JavaScript</div></footer>
+<button class="ib" id="up" aria-label="Back to top">↑</button>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* theme */
+let sv=null;try{sv=localStorage.getItem('theme')}catch(e){}
+R.dataset.theme=sv||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
+$('#th').onclick=()=>{const t=R.dataset.theme==='dark'?'light':'dark';R.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+/* menu */
+const lk=$('#lk'),bg=$('#bg'),menu=o=>{lk.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰'};
+bg.onclick=()=>menu(!lk.classList.contains('open'));lk.onclick=e=>{if(e.target.tagName==='A')menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+/* typing */
+const roles=['Quality Analyst','Manual Tester','Detail-Oriented Problem Solver'],ty=$('#ty');
+(function t(r=0,i=0,d=false){
+ if(reduce){ty.textContent=roles[0];return}
+ ty.textContent=roles[r].slice(0,i);
+ if(!d&&i<roles[r].length)return setTimeout(()=>t(r,i+1),70);
+ if(!d)return setTimeout(()=>t(r,i,true),1600);
+ if(i>0)return setTimeout(()=>t(r,i-1,true),32);
+ setTimeout(()=>t((r+1)%roles.length),300);
+})();
+/* bug-hunt lens: follows pointer, drifts on touch */
+const hero=$('#home');let usedPtr=false;
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;usedPtr=true;const b=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-b.left)+'px');hero.style.setProperty('--my',(e.clientY-b.top)+'px')});
+(function drift(t){
+ if(!usedPtr&&!reduce){const b=hero.getBoundingClientRect();hero.style.setProperty('--mx',(b.width*(.62+.25*Math.sin(t/1700)))+'px');hero.style.setProperty('--my',(b.height*(.5+.3*Math.cos(t/1300)))+'px')}
+ requestAnimationFrame(drift);
+})(0);
+/* skills */
+const L=['','●','●●'];
+const data=[['Testing','c8',[['Manual Testing',2],['Test Case Writing',2],['Defect Reporting',2],['Functional Testing',2],['Test Execution',2],['SDLC and STLC',2]]],['Programming','c4',[['Python',1],['PHP',1]]],['Database','c4',[['SQL',2],['MySQL',1]]],['Web','c4',[['HTML',1],['CSS',1]]],['Tools','c4',[['Microsoft Excel',2],['Git',1],['GitHub',1]]]];
+$('#sg').innerHTML=data.map(([h,c,a])=>`<div class="cell ${c} rv tilt"><h3>${h}</h3><div class="sk">${a.map(([n,v])=>`<span class="t">${n}<u aria-label="${v===2?'Working':'Basic'}"><i class="f"></i><i class="${v>1?'f':''}"></i></u></span>`).join('')}</div></div>`).join('');
+/* reveal + counters + timeline */
+const count=el=>{const n=+el.dataset.n,d=+el.dataset.d;if(reduce){el.textContent=n.toFixed(d);return}const s=performance.now();(function f(t){const p=Math.min((t-s)/1400,1);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(s)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.id==='tl')e.target.style.setProperty('--h','100%');io.unobserve(e.target)}),{threshold:.12});
+$$('.rv').forEach(x=>io.observe(x));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}}));
+$$('[data-n]').forEach(x=>io2.observe(x));
+/* active nav */
+const nl=$$('#lk a'),so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section').forEach(s=>so.observe(s));
+/* tilt */
+if(matchMedia('(hover:hover)').matches&&!reduce)$$('.tilt').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(800px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-3px)`});
+ c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+/* modal */
+const dg=$('#dg');$('#op').onclick=()=>dg.showModal();$('#cl').onclick=()=>dg.close();dg.addEventListener('click',e=>{if(e.target===dg)dg.close()});
+/* tabs */
+const tabs=$$('.tab');
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);$('#'+x.getAttribute('aria-controls')).classList.toggle('on',x===t)})});
+/* run suite */
+$('#run').onclick=function(){
+ const b=this,cells=$$('#tb .s');b.disabled=true;
+ cells.forEach(c=>{c.className='s';c.textContent='Running…'});
+ cells.forEach((c,i)=>setTimeout(()=>{const r=c.dataset.r;c.className='s '+(r==='Pass'?'p':'f');c.textContent=r;if(i===cells.length-1)b.disabled=false},reduce?0:(i+1)*700));
+};
+/* form */
+const fm=$('#fm');
+const chk=(id,er,ok,msg)=>{const el=$('#'+id),bad=!ok(el.value.trim());el.classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);$('#'+er).textContent=bad?msg:'';return !bad};
+fm.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const a=chk('n','en',v=>v.length>1,'Please enter your name.'),
+       b=chk('e','ee',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),'Enter a valid email address.'),
+       c=chk('m','em',v=>v.length>9,'Message should be at least 10 characters.');
+ if(!(a&&b&&c))return;
+ const body=`${$('#m').value}\n\nFrom: ${$('#n').value} (${$('#e').value})`;
+ $('#ok').classList.add('show');
+ location.href=`mailto:[YOUR-EMAIL]?subject=${encodeURIComponent('Portfolio message from '+$('#n').value)}&body=${encodeURIComponent(body)}`;
+ fm.reset();
+});
+/* progress, back to top, year */
+const up=$('#up');
+addEventListener('scroll',()=>{const h=R.scrollHeight-innerHeight;$('#prog').style.width=(scrollY/h*100)+'%';up.classList.toggle('s',scrollY>700)},{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
